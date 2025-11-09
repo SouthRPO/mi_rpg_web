@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Sistema de Gachapon RPG interactivo con ruleta y recompensas" />
+  <title>Gachapon | RPG Modular</title>
+
+  <!-- Estilos -->
+  <link rel="stylesheet" href="../css/estilos.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet" />
+</head>
+
+<body>
+  <!-- ENCABEZADO -->
+  <header class="header">
+    <h1 class="titulo">🎰 Gachapon RPG</h1>
+    <nav class="navegacion">
+      <ul>
+        <li><a href="../index.html">Inicio</a></li>
+        <li><a href="./inventario.html">Inventario</a></li>
+        <li><a href="./gachapon.html" class="activo">Gachapon</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- CONTENIDO PRINCIPAL -->
+  <main class="contenido gachapon-main">
+    
+    <!-- SECCIÓN DE RULETA -->
+    <section class="ruleta-section">
+      <h2>Ruleta del Destino</h2>
+
+      <div class="ruleta-container">
+        <canvas id="ruleta" width="300" height="300"></canvas>
+        <div class="indicador">▼</div>
+      </div>
+
+      <div class="botones-tirada">
+        <button id="tirar1" class="btn">🎯 Tirar x1</button>
+        <button id="tirar10" class="btn">💎 Tirar x10</button>
+      </div>
+    </section>
+
+    <!-- RESULTADOS -->
+    <section class="resultados-section">
+      <h2>Resultados</h2>
+      <div id="resultados" class="resultados-grid">
+        <p>Realiza una tirada para obtener ítems aleatorios.</p>
+      </div>
+    </section>
+
+    <!-- REGISTRO DEL SISTEMA -->
+    <section class="log">
+      <h3>Registro del sistema</h3>
+      <div id="logGachapon"></div>
+    </section>
+
+  </main>
+
+  <!-- PIE DE PÁGINA -->
+  <footer class="footer">
+    <p>© 2025 RPG Modular — Sistema Gachapon Interactivo</p>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="../js/main.js"></script>
+  <script src="../js/inventario.js"></script>
+  <script src="../js/gachapon.js"></script>
+</body>
+</html>
