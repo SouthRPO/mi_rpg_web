@@ -1,30 +1,213 @@
-body {
-  font-family: Arial, sans-serif;
-  background: #202028;
-  color: white;
-  text-align: center;
+/* ===========================================================
+   🎮 RPG WEB BASE - ESTILOS PRINCIPALES
+   Estructura modular, visual RPG, adaptable y escalable.
+   =========================================================== */
+
+/* ----- VARIABLES DE TEMA ----- */
+:root {
+  --color-fondo: #0d0d0d;
+  --color-primario: #2f81f7;
+  --color-secundario: #6c63ff;
+  --color-acento: #00ffc3;
+  --color-texto: #f4f4f4;
+  --color-texto-secundario: #ccc;
+  --color-borde: rgba(255, 255, 255, 0.15);
+  --sombra: 0 0 10px rgba(0, 0, 0, 0.5);
+  --transicion: 0.3s ease;
+  --fuente: 'Poppins', sans-serif;
+}
+
+/* ----- RESETEO BÁSICO ----- */
+* {
   margin: 0;
-  padding: 20px;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: var(--fuente);
 }
 
-.modulo-inventario, .modulo-gachapon {
-  background: #2e2e3a;
-  padding: 20px;
-  border-radius: 12px;
-  margin: 20px auto;
-  width: 300px;
-  box-shadow: 0 0 10px #000;
+html, body {
+  height: 100%;
+  background-color: var(--color-fondo);
+  color: var(--color-texto);
 }
 
-button {
-  background: #4e8cff;
-  color: white;
+/* ----- SCROLL PERSONALIZADO ----- */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-secundario);
+  border-radius: 5px;
+}
+
+/* ----- CABECERA ----- */
+.header {
+  background: linear-gradient(90deg, #111, #181818);
+  box-shadow: var(--sombra);
+  padding: 1rem 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 2px solid var(--color-secundario);
+}
+
+.titulo {
+  font-size: 1.6rem;
+  font-weight: 600;
+  color: var(--color-acento);
+  text-shadow: 0 0 10px var(--color-secundario);
+}
+
+/* ----- NAVEGACIÓN ----- */
+.navegacion ul {
+  display: flex;
+  list-style: none;
+  gap: 1.5rem;
+}
+
+.navegacion a {
+  text-decoration: none;
+  color: var(--color-texto);
+  font-weight: 500;
+  position: relative;
+  transition: var(--transicion);
+}
+
+.navegacion a::after {
+  content: "";
+  position: absolute;
+  bottom: -3px;
+  left: 0;
+  width: 0%;
+  height: 2px;
+  background: var(--color-acento);
+  transition: width var(--transicion);
+}
+
+.navegacion a:hover::after,
+.navegacion a.activo::after {
+  width: 100%;
+}
+
+/* ----- CONTENIDO PRINCIPAL ----- */
+.contenido {
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: calc(100vh - 160px);
+  text-align: center;
+}
+
+.introduccion h2 {
+  font-size: 2rem;
+  color: var(--color-primario);
+  margin-bottom: 1rem;
+}
+
+.introduccion p {
+  max-width: 600px;
+  color: var(--color-texto-secundario);
+  line-height: 1.6;
+  margin-bottom: 2rem;
+}
+
+/* ----- BOTONES ----- */
+.btn {
+  background: var(--color-secundario);
+  color: var(--color-texto);
+  padding: 0.8rem 1.5rem;
   border: none;
-  padding: 8px 14px;
   border-radius: 8px;
   cursor: pointer;
+  font-weight: 600;
+  box-shadow: 0 0 10px var(--color-secundario);
+  transition: var(--transicion);
 }
 
-button:hover {
-  background: #3672d5;
+.btn:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 15px var(--color-acento);
+  background: var(--color-primario);
+}
+
+/* ----- LOG / CONSOLA ----- */
+.log {
+  width: 90%;
+  max-width: 700px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--color-borde);
+  border-radius: 10px;
+  padding: 1rem;
+  margin-top: 2rem;
+  text-align: left;
+  box-shadow: var(--sombra);
+}
+
+.log h3 {
+  color: var(--color-acento);
+  margin-bottom: 0.8rem;
+}
+
+#salida {
+  max-height: 250px;
+  overflow-y: auto;
+  font-family: monospace;
+  background: rgba(0, 0, 0, 0.4);
+  border-radius: 8px;
+  padding: 0.5rem 1rem;
+}
+
+/* ----- PIE DE PÁGINA ----- */
+.footer {
+  background: linear-gradient(90deg, #111, #181818);
+  border-top: 2px solid var(--color-secundario);
+  text-align: center;
+  padding: 1rem 0;
+  font-size: 0.9rem;
+  color: var(--color-texto-secundario);
+}
+
+/* ----- TARJETAS (PARA FUTURO INVENTARIO, GACHAPON, ETC) ----- */
+.card {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--color-borde);
+  border-radius: 10px;
+  padding: 1rem;
+  box-shadow: var(--sombra);
+  transition: transform var(--transicion);
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 0 15px var(--color-secundario);
+}
+
+/* ----- CUADRÍCULA REUTILIZABLE ----- */
+.grid {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  width: 100%;
+  max-width: 900px;
+}
+
+/* ----- ALERTAS O MENSAJES (UTILIDAD GLOBAL) ----- */
+.alerta {
+  background: rgba(255, 0, 0, 0.2);
+  border-left: 4px solid #ff4444;
+  padding: 1rem;
+  margin: 1rem 0;
+  border-radius: 6px;
+  color: #ffaaaa;
+}
+
+/* ----- EFECTO LUZ INTERACTIVA (para botones, cartas, items) ----- */
+.luz {
+  box-shadow: 0 0 15px var(--color-acento);
+  transition: var(--transicion);
+}
+
+.luz:hover {
+  box-shadow: 0 0 25px var(--color-acento);
 }
