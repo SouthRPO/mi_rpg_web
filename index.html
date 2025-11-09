@@ -1,15 +1,53 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <title>RPG Modular</title>
-  <link rel="stylesheet" href="css/estilos.css">
-</head>
-<body>
-  <h1>🏰 RPG Modular</h1>
-  <div id="mod-inventario"></div>
-  <div id="mod-gachapon"></div>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="RPG Web con sistema de inventario, gachapon y base interactiva" />
+  <title>RPG Web Base</title>
 
-  <script type="module" src="js/base.js"></script>
+  <!-- Estilos principales -->
+  <link rel="stylesheet" href="./css/estilos.css" />
+
+  <!-- Fuente opcional (puedes cambiarla) -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet" />
+</head>
+
+<body>
+  <!-- ENCABEZADO -->
+  <header class="header">
+    <h1 class="titulo">⚔️ RPG Web Base</h1>
+    <nav class="navegacion">
+      <ul>
+        <li><a href="./index.html" class="activo">Inicio</a></li>
+        <li><a href="./html/inventario.html">Inventario</a></li>
+        <li><a href="./html/gachapon.html">Gachapon</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- CONTENIDO PRINCIPAL -->
+  <main class="contenido">
+    <section class="introduccion">
+      <h2>Bienvenido a tu RPG Web</h2>
+      <p>Explora tu inventario, participa en el gachapon y desarrolla tus propios sistemas con JavaScript modular.</p>
+      <button id="btnIniciar" class="btn">Iniciar Aventura</button>
+    </section>
+
+    <section id="log" class="log">
+      <h3>Registro del sistema</h3>
+      <div id="salida"></div>
+    </section>
+  </main>
+
+  <!-- PIE DE PÁGINA -->
+  <footer class="footer">
+    <p>© 2025 RPG Web Base — Desarrollado por Ignacio</p>
+  </footer>
+
+  <!-- Scripts principales -->
+  <script src="./js/main.js"></script>
+  <script src="./js/inventario.js"></script>
+  <script src="./js/gachapon.js"></script>
 </body>
 </html>
