@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Inventario RPG con sistema de equipamiento e interacción" />
+  <title>Inventario | RPG Modular</title>
+
+  <!-- Estilos -->
+  <link rel="stylesheet" href="../css/estilos.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet" />
+</head>
+
+<body>
+  <!-- ENCABEZADO -->
+  <header class="header">
+    <h1 class="titulo">🧰 Inventario RPG</h1>
+    <nav class="navegacion">
+      <ul>
+        <li><a href="../index.html">Inicio</a></li>
+        <li><a href="./gachapon.html">Gachapon</a></li>
+        <li><a href="./inventario.html" class="activo">Inventario</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- CONTENIDO PRINCIPAL -->
+  <main class="contenido inventario-main">
+
+    <!-- PANEL DEL PERSONAJE -->
+    <section class="personaje-panel">
+      <h2>Personaje</h2>
+      <div class="avatar">
+        <img src="https://i.ibb.co/SKSM3Y5/character-base.png" alt="Personaje" id="imgPersonaje">
+      </div>
+
+      <div class="equipamiento">
+        <div class="slot" data-slot="arma">⚔️ Arma</div>
+        <div class="slot" data-slot="armadura">🛡️ Armadura</div>
+        <div class="slot" data-slot="accesorio">💍 Accesorio</div>
+        <div class="slot" data-slot="consumible">🧪 Consumible</div>
+      </div>
+
+      <button id="btnDesequiparTodo" class="btn">Desequipar Todo</button>
+    </section>
+
+    <!-- INVENTARIO GENERAL -->
+    <section class="inventario-panel">
+      <h2>Inventario</h2>
+      <div id="inventario-grid" class="inventario-grid">
+        <!-- Los items se generan por JS -->
+      </div>
+    </section>
+
+    <!-- PANEL DE ESTADÍSTICAS -->
+    <section class="estadisticas-panel">
+      <h2>Estadísticas</h2>
+      <ul id="stats-list">
+        <li>Fuerza: <span id="stat-fuerza">10</span></li>
+        <li>Defensa: <span id="stat-defensa">8</span></li>
+        <li>Velocidad: <span id="stat-velocidad">6</span></li>
+        <li>Vitalidad: <span id="stat-vida">100</span></li>
+      </ul>
+    </section>
+
+  </main>
+
+  <!-- PIE DE PÁGINA -->
+  <footer class="footer">
+    <p>© 2025 RPG Modular — Sistema de Inventario Interactivo</p>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="../js/main.js"></script>
+  <script src="../js/inventario.js"></script>
+  <script src="../js/gachapon.js"></script>
+</body>
+</html>
