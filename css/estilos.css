@@ -1,0 +1,30 @@
+body {
+  font-family: Arial, sans-serif;
+  background: #202028;
+  color: white;
+  text-align: center;
+  margin: 0;
+  padding: 20px;
+}
+
+.modulo-inventario, .modulo-gachapon {
+  background: #2e2e3a;
+  padding: 20px;
+  border-radius: 12px;
+  margin: 20px auto;
+  width: 300px;
+  box-shadow: 0 0 10px #000;
+}
+
+button {
+  background: #4e8cff;
+  color: white;
+  border: none;
+  padding: 8px 14px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #3672d5;
+}
